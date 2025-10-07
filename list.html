@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+</head>
+<body style="font-family: Arial; margin: 40px;">
+    <h2>📋 Student List</h2>
+
+    {% if students %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Year</th>
+                <th>Action</th>
+            </tr>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.course }}</td>
+                <td>{{ s.year }}</td>
+                <td><a href="/delete/{{ s.id }}">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No students found.</p>
+    {% endif %}
+
+    <br>
+    <a href="/add">➕ Add Another Student</a>
+</body>
+</html>
